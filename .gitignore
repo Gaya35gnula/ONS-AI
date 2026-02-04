@@ -1,0 +1,14 @@
+# Backend
+backend/venv/
+backend/__pycache__/
+
+# Python bytecode
+**/__pycache__/
+*.py[cod]
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+
+# macOS metadata
+.DS_Store

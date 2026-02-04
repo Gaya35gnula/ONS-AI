@@ -14,4 +14,5 @@ class User(Base):
     email = Column(String, unique=True, nullable=False)
     org_id = Column(UUID(as_uuid=True), ForeignKey("organizations.id"))
     role = Column(String, default="admin")
+    password_hash = Column(String, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)

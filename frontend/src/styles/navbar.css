@@ -1,0 +1,50 @@
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:#0b0b0b;
+  position:relative;
+  z-index:2;
+}
+
+.logo{
+  font-weight:bold;
+  font-size:20px;
+  color:#ff2d2d;
+}
+
+.nav-links a{
+  margin:0 20px;
+  color:#ccc;
+  text-decoration:none;
+}
+
+.auth-buttons button{
+  margin-left:10px;
+}
+
+.auth-buttons a{
+  margin-left:10px;
+  text-decoration:none;
+}
+
+.login-btn{
+  background:none;
+  border:1px solid #2a2a2a;
+  color:white;
+  padding:10px 18px;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+}
+
+.signup-btn{
+  background:#ff2d2d;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  color:white;
+  display:inline-flex;
+  align-items:center;
+}

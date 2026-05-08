@@ -1,0 +1,29 @@
+/* ============================================
+   APP LAYOUT - MAIN CONTAINER
+   ============================================ */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #0a0a0a;
+}
+
+.app-content {
+  flex: 1;
+  margin-left: 260px; /* Match sidebar width */
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app-content {
+    margin-left: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 70px;
+  }
+}

@@ -1,0 +1,38 @@
+.button {
+  border: 1px solid var(--border);
+  background: var(--panel-soft);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.buttonGhost {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(255, 45, 45, 0.35);
+}
+
+.buttonGradient {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(139, 0, 0, 0.32);
+}
+
+.button:hover:not(:disabled),
+.iconButton:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 45, 45, 0.5);
+}
+
+.buttonGradient:hover:not(:disabled) {
+  filter: brightness(1.08);
+}

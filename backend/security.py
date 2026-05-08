@@ -1,22 +1,36 @@
+import hashlib
+import os
 from datetime import datetime, timedelta
 from typing import Any, Dict
 
+import bcrypt
 from jose import jwt
-from passlib.context import CryptContext
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
-SECRET_KEY = "CHANGE_THIS_LATER"
+SECRET_KEY = (os.getenv("JWT_SECRET") or os.getenv("SECRET_KEY") or "CHANGE_THIS_LATER").strip()
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 
+def _normalize_password_for_bcrypt(password: str) -> str:
+    encoded = password.encode("utf-8")
+    if len(encoded) <= 72:
+        return password
+    digest = hashlib.sha256(encoded).hexdigest()
+    return f"sha256${digest}"
+
+
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    normalized = _normalize_password_for_bcrypt(password).encode("utf-8")
+    hashed = bcrypt.hashpw(normalized, bcrypt.gensalt())
+    return hashed.decode("utf-8")
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    try:
+        normalized = _normalize_password_for_bcrypt(plain).encode("utf-8")
+        return bcrypt.checkpw(normalized, hashed.encode("utf-8"))
+    except ValueError:
+        return False
 
 
 def create_access_token(data: Dict[str, Any]) -> str:

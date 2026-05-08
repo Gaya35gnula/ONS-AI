@@ -1,0 +1,734 @@
+/* ============================================
+   AI EMPLOYEE WORKSPACE - RED + BLACK THEME
+   ============================================ */
+
+.workspace {
+  display: flex;
+  height: calc(100vh - 60px);
+  background: #0b0b0b;
+  color: white;
+  overflow: hidden;
+}
+
+.workspace-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #0b0b0b;
+  color: white;
+  font-size: 18px;
+}
+
+/* ============================================
+   LEFT PANEL - Employee Info & Tools
+   ============================================ */
+
+.left-panel {
+  width: 280px;
+  background: #111;
+  padding: 25px;
+  border-right: 1px solid #222;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.left-panel h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.role-badge {
+  display: inline-block;
+  background: #ff2e2e;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.section {
+  margin-top: 30px;
+}
+
+.section h4 {
+  color: #ff2e2e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tool-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1a1a1a;
+  gap: 10px;
+}
+
+.tool-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.tool-name {
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.tool-status {
+  font-size: 16px;
+}
+
+.tool-status.connected {
+  color: #00ff00;
+}
+
+.tool-status.disconnected {
+  color: #666;
+}
+
+.tool-manage-btn {
+  background: transparent;
+  border: 1px solid #ff2e2e;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: #ff2e2e;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.tool-manage-btn:hover {
+  background: #ff2e2e;
+  color: white;
+}
+
+.empty-state-action {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-connect-btn {
+  background: #ff2e2e;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.tool-connect-btn:hover:not(:disabled) {
+  background: #ff1a1a;
+}
+
+.tool-connect-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+.tool-count {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+}
+
+.knowledge-count {
+  font-size: 14px;
+  color: #fff;
+}
+
+.empty-state {
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+}
+
+/* 🧠 ENTITY MEMORY BOX - Shows what AI remembers */
+.memory-box {
+  background: #111;
+  border: 1px solid #ff2e2e;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.entity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid #222;
+}
+
+.entity-item:last-child {
+  border-bottom: none;
+}
+
+.entity-label {
+  color: #888;
+  font-weight: 500;
+}
+
+.entity-value {
+  color: #ff2e2e;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.status-dot.active {
+  background: #00ff00;
+  box-shadow: 0 0 8px #00ff00;
+}
+
+.status-dot.idle {
+  background: #ffaa00;
+}
+
+.status-dot.busy {
+  background: #ff2e2e;
+}
+
+/* ============================================
+   🚀 MULTI-STEP EXECUTION DISPLAY
+   ============================================ */
+
+.multi-step-execution {
+  background: #0d0d0d;
+  border: 1px solid #ff2e2e;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.plan-header {
+  font-weight: 600;
+  color: #ff2e2e;
+  margin-bottom: 10px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.execution-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #ccc;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.execution-step:last-child {
+  border-bottom: none;
+}
+
+.step-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.step-icon.success {
+  color: #00ff00;
+}
+
+.step-icon.error {
+  color: #ff2e2e;
+}
+
+.step-icon.pending {
+  color: #ffaa00;
+}
+
+.step-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* ============================================
+   🔒 APPROVAL BOX - ACTION APPROVAL UI
+   ============================================ */
+
+.approval-box {
+  background: #1a0000;
+  border: 2px solid #ff2e2e;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: #ff2e2e;
+    box-shadow: 0 0 0 rgba(255, 46, 46, 0);
+  }
+  50% {
+    border-color: #ff6666;
+    box-shadow: 0 0 20px rgba(255, 46, 46, 0.3);
+  }
+}
+
+.approval-header {
+  font-weight: 600;
+  color: #ff2e2e;
+  margin-bottom: 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.approval-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.btn-approve,
+.btn-reject {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-approve {
+  background: #00ff00;
+  color: #000;
+}
+
+.btn-approve:hover {
+  background: #00cc00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+}
+
+.btn-reject {
+  background: #ff2e2e;
+  color: white;
+}
+
+.btn-reject:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 46, 46, 0.3);
+}
+
+.btn-approve:active,
+.btn-reject:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   CHAT PANEL - Main Interaction Area
+   ============================================ */
+
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0b;
+}
+
+.messages {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.welcome-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.welcome-message p {
+  margin: 10px 0;
+}
+
+.welcome-message .hint {
+  font-size: 13px;
+  color: #444;
+  margin-top: 15px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #1a1a1a;
+  color: white;
+  margin-left: auto;
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: #222;
+  color: white;
+  border-left: 3px solid #ff2e2e;
+}
+
+.message.tool {
+  align-self: flex-start;
+  background: #111;
+  color: #ff2e2e;
+  border-left: 3px solid #ff2e2e;
+  padding: 10px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  max-width: 60%;
+  margin: 8px 0;
+}
+
+.message-content {
+  font-size: 14px;
+}
+
+/* ============================================
+   TOOL BADGE - Shows which tool was used 🔥
+   ============================================ */
+
+.tool-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #111;
+  border: 1px solid #ff2e2e;
+  padding: 6px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  color: #ff2e2e;
+  font-family: 'Courier New', monospace;
+  gap: 4px;
+}
+
+.tool-badge-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #ff2e2e;
+}
+
+/* ============================================
+   LIVE STEPS - Animated Action Feed 🔥
+   ============================================ */
+
+.step {
+  color: #ff2e2e;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  margin: 4px 0;
+  padding: 6px 12px;
+  background: rgba(255, 46, 46, 0.05);
+  border-left: 2px solid #ff2e2e;
+  animation: fadeInSlide 0.3s ease;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============================================
+   INPUT BOX - User Input Area
+   ============================================ */
+
+.input-box {
+  display: flex;
+  border-top: 1px solid #222;
+  background: #111;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-box input::placeholder {
+  color: #555;
+}
+
+.input-box input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-box button {
+  background: #ff2e2e;
+  border: none;
+  padding: 18px 30px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-box button:hover:not(:disabled) {
+  background: #ff1a1a;
+}
+
+.input-box button:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+.messages::-webkit-scrollbar,
+.left-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-track,
+.left-panel::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+.messages::-webkit-scrollbar-thumb,
+.left-panel::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover,
+.left-panel::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid #222;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+}
+
+/* ============================================
+   ACTIVITY FEED - AUDIT TRAIL
+   ============================================ */
+
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #0a0a0a;
+  border: 1px solid #222;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.activity-item:hover {
+  background: #111;
+  border-color: #333;
+  transform: translateX(2px);
+}
+
+.activity-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.activity-status {
+  font-size: 16px;
+}
+
+.activity-status.success {
+  color: #00ff88;
+}
+
+.activity-status.error {
+  color: #ff4444;
+}
+
+.activity-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.activity-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.activity-type strong {
+  color: #00ff88;
+}
+
+.activity-type span {
+  color: #999;
+}
+
+.activity-action {
+  font-size: 11px;
+  color: #ccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-time {
+  font-size: 10px;
+  color: #666;
+}
+
+.activity-error {
+  font-size: 10px;
+  color: #ff4444;
+  margin-top: 4px;
+  padding: 4px 6px;
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 3px;
+  border-left: 2px solid #ff4444;
+}
+
+/* ============================================
+   EXECUTION GRAPH SECTION
+   ============================================ */
+
+.graph-section {
+  margin-top: 20px;
+  padding: 0;
+}
+
+.graph-section .execution-graph {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.graph-section .graph-container {
+  min-height: 300px;
+  max-height: 400px;
+}
+
+/* View Tabs */
+.view-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 4px;
+  background: #0a0a0a;
+  border-radius: 8px;
+  border: 1px solid #222;
+}
+
+.view-tab {
+  flex: 1;
+  padding: 10px 16px;
+  background: transparent;
+  color: #888;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-tab:hover {
+  background: #111;
+  color: #aaa;
+}
+
+.view-tab.active {
+  background: #ff2e2e;
+  color: white;
+}
+
+.view-tab.active:hover {
+  background: #ff4444;
+}

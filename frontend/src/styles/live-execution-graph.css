@@ -1,0 +1,334 @@
+/* ============================================
+   LIVE EXECUTION GRAPH - REAL-TIME ANIMATIONS
+   ============================================ */
+
+.live-execution-graph {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0a0a0a;
+  border-radius: 12px;
+  border: 1px solid #222;
+  overflow: hidden;
+}
+
+.live-graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #222;
+  background: #111;
+}
+
+.live-graph-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  margin: 0;
+}
+
+/* Live Indicator */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ff4444;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff4444;
+  border-radius: 50%;
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* Graph Container */
+.live-graph-container {
+  flex: 1;
+  min-height: 400px;
+  background: #000;
+  position: relative;
+}
+
+/* Empty State */
+.live-graph-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px;
+  text-align: center;
+  background: #0a0a0a;
+  border-radius: 12px;
+  border: 1px solid #222;
+}
+
+.live-graph-empty p {
+  margin: 12px 0 4px;
+  font-size: 16px;
+  color: #888;
+}
+
+.live-graph-empty .hint {
+  font-size: 14px;
+  color: #555;
+  margin: 0;
+}
+
+/* Custom Live Nodes */
+.live-node {
+  min-width: 240px;
+  padding: 16px;
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  animation: node-appear 0.4s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Node Appear Animation */
+@keyframes node-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.live-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Node States */
+.live-node.running {
+  border-color: #ffaa00;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a1a0a 100%);
+}
+
+.live-node.running.pulse {
+  animation: node-appear 0.4s ease-out, node-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 170, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 170, 0, 0);
+  }
+}
+
+.live-node.done {
+  border-color: #00ff88;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a2a1a 100%);
+}
+
+.live-node.done .live-node-icon {
+  color: #00ff88;
+}
+
+.live-node.failed {
+  border-color: #ff4444;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a0a0a 100%);
+  animation: node-appear 0.4s ease-out, node-error-pulse 2s ease-in-out infinite;
+}
+
+@keyframes node-error-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 68, 68, 0);
+  }
+}
+
+.live-node.failed .live-node-icon {
+  color: #ff4444;
+}
+
+/* Node Icon */
+.live-node-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00aaff;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.live-node.running .live-node-icon {
+  color: #ffaa00;
+  animation: icon-rotate 2s linear infinite;
+}
+
+@keyframes icon-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Node Content */
+.live-node-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.live-node-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+.live-node-status {
+  flex-shrink: 0;
+}
+
+/* Legend */
+.live-graph-legend {
+  display: flex;
+  gap: 20px;
+  padding: 12px 20px;
+  border-top: 1px solid #222;
+  background: #111;
+  font-size: 12px;
+  color: #888;
+}
+
+.live-graph-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 2px solid;
+}
+
+.legend-icon.running {
+  border-color: #ffaa00;
+  background: rgba(255, 170, 0, 0.2);
+  animation: legend-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes legend-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.legend-icon.done {
+  border-color: #00ff88;
+  background: rgba(0, 255, 136, 0.2);
+}
+
+.legend-icon.failed {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.2);
+}
+
+/* ReactFlow Overrides for Live Graph */
+.live-execution-graph .react-flow__edge-path {
+  stroke-width: 3px !important;
+  transition: stroke 0.3s;
+}
+
+.live-execution-graph .react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 8;
+  animation: edge-flow 1s linear infinite;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.live-execution-graph .react-flow__controls {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  border-radius: 8px !important;
+}
+
+.live-execution-graph .react-flow__controls button {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid #333 !important;
+  color: #888 !important;
+}
+
+.live-execution-graph .react-flow__controls button:hover {
+  background: #222 !important;
+  color: #fff !important;
+}
+
+.live-execution-graph .react-flow__minimap {
+  background: #0a0a0a !important;
+  border: 1px solid #333 !important;
+  border-radius: 8px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .live-node {
+    min-width: 180px;
+    padding: 12px;
+  }
+
+  .live-node-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .live-graph-legend {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

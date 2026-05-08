@@ -1,0 +1,260 @@
+/* ============================================
+   EXECUTION GRAPH - AI THINKING VISUALIZATION
+   ============================================ */
+
+.execution-graph {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0a0a0a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #222;
+}
+
+.execution-graph-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  background: #0a0a0a;
+  border-radius: 12px;
+  border: 1px solid #222;
+  color: #666;
+}
+
+.execution-graph-empty p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.execution-graph-empty .hint {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #222;
+  background: #111;
+}
+
+.graph-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.node-count {
+  font-size: 12px;
+  color: #666;
+  padding: 4px 8px;
+  background: #0a0a0a;
+  border-radius: 4px;
+}
+
+.graph-container {
+  flex: 1;
+  min-height: 400px;
+  background: #000;
+}
+
+.graph-legend {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #111;
+  border-top: 1px solid #222;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ============================================
+   CUSTOM NODE STYLES
+   ============================================ */
+
+.custom-node {
+  min-width: 200px;
+  padding: 12px;
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.custom-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+  border-color: #555;
+}
+
+.custom-node.success {
+  border-color: #00ff88;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a2a1a 100%);
+}
+
+.custom-node.failed {
+  border-color: #ff4444;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a0a0a 100%);
+  animation: pulse-error 2s infinite;
+}
+
+@keyframes pulse-error {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 68, 68, 0);
+  }
+}
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  color: #00aaff;
+}
+
+.node-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-icon {
+  font-size: 18px;
+}
+
+.status-icon.success {
+  color: #00ff88;
+}
+
+.status-icon.failed {
+  color: #ff4444;
+}
+
+/* ============================================
+   NODE DETAILS (EXPANDED STATE)
+   ============================================ */
+
+.node-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  color: #ccc;
+  max-width: 300px;
+}
+
+.detail-row {
+  margin-bottom: 8px;
+}
+
+.detail-row strong {
+  color: #00ff88;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.detail-row pre {
+  background: #0a0a0a;
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 11px;
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #222;
+}
+
+.detail-row.error {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  padding: 8px;
+  border-radius: 4px;
+  border-left: 3px solid #ff4444;
+}
+
+/* ============================================
+   REACT FLOW CUSTOMIZATION
+   ============================================ */
+
+.react-flow__node {
+  width: auto !important;
+}
+
+.react-flow__edge-path {
+  stroke: #00ff88 !important;
+  stroke-width: 2px !important;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: flow 1s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.react-flow__controls {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+}
+
+.react-flow__controls button {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid #333 !important;
+  color: #fff !important;
+}
+
+.react-flow__controls button:hover {
+  background: #222 !important;
+}
+
+.react-flow__minimap {
+  background: #0a0a0a !important;
+  border: 1px solid #333 !important;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+  opacity: 0.5;
+}

@@ -4,7 +4,7 @@ from datetime import datetime
 from sqlalchemy import Column, DateTime, ForeignKey, JSON, String
 from sqlalchemy.dialects.postgresql import UUID
 
-from database import Base
+from backend.database import Base
 
 
 class ExecutionLog(Base):
